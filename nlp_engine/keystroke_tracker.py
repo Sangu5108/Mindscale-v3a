@@ -49,7 +49,7 @@ def nlp_assessment_wizard(question_list):
 
         const textarea = document.getElementById('nlp_input');
         const nextBtn = document.getElementById('next_btn');
-        const qText = document.getElementById('question_text');
+        const qText = document.getElementById('question-text');
         const stepLabel = document.getElementById('step-label');
         const progressBar = document.getElementById('progress-bar');
         const charCount = document.getElementById('char-count');

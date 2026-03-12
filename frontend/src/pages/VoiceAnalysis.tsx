@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { Mic } from 'lucide-react';
+import { Mic, Square } from 'lucide-react';
 
 export default function VoiceAnalysis() {
   const { user } = useAuth();
@@ -11,12 +11,15 @@ export default function VoiceAnalysis() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [results, setResults] = useState<any>(null);
 
-  const simulateRecording = () => {
-    setIsRecording(true);
-    setTimeout(() => {
+  const toggleRecording = () => {
+    if (isRecording) {
+      // Stop recording and analyze
       setIsRecording(false);
       handleAnalyze();
-    }, 3000);
+    } else {
+      // Start recording
+      setIsRecording(true);
+    }
   };
 
   const handleAnalyze = async () => {
@@ -62,19 +65,19 @@ export default function VoiceAnalysis() {
             <div className="space-y-6">
               <div className="flex justify-center">
                 <button
-                  onClick={simulateRecording}
-                  disabled={isRecording || isAnalyzing}
+                  onClick={toggleRecording}
+                  disabled={isAnalyzing}
                   className={`w-32 h-32 rounded-full flex items-center justify-center transition-all ${
                     isRecording 
                       ? 'bg-red-100 text-red-500 animate-pulse scale-110 shadow-lg shadow-red-200' 
                       : 'bg-blue-50 text-brand-blue hover:scale-105 hover:bg-blue-100'
                   }`}
                 >
-                  <Mic size={48} />
+                  {isRecording ? <Square size={40} className="fill-current" /> : <Mic size={48} />}
                 </button>
               </div>
               <h2 className="text-2xl font-extrabold text-slate-800">
-                {isRecording ? "Recording in progress..." : isAnalyzing ? "Analyzing acoustic patterns..." : "Record your thoughts"}
+                {isRecording ? "Recording... Click to stop." : isAnalyzing ? "Analyzing acoustic patterns..." : "Record your thoughts"}
               </h2>
               <p className="text-slate-500 max-w-md mx-auto">
                 Speak naturally about your day. We analyze acoustic variations like pitch and tempo to detect emotional stress.

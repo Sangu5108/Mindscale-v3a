@@ -7,6 +7,8 @@ import Journal from './pages/Journal';
 import VoiceAnalysis from './pages/VoiceAnalysis';
 import Goals from './pages/Goals';
 import Chatbot from './pages/Chatbot';
+import Clinics from './pages/Clinics';
+import EmotionDetection from './pages/EmotionDetection';
 
 function Navigation() {
   const location = useLocation();
@@ -14,12 +16,15 @@ function Navigation() {
     { label: "🏠 Home", path: "/" },
     { label: "📝 Assess", path: "/assessments" },
     { label: "🧠 Journal", path: "/journal" },
+    { label: "📸 Face", path: "/emotion" },
+    { label: "🎤 Voice", path: "/voice" },
     { label: "🎯 Goals", path: "/goals" },
-    { label: "🤖 Chat", path: "/chatbot" }
+    { label: "🤖 Chat", path: "/chatbot" },
+    { label: "🏥 Clinics", path: "/clinics" }
   ];
 
   return (
-    <div className="flex gap-2 justify-center pb-4 border-b border-gray-200 mb-6">
+    <div className="flex gap-2 justify-center pb-4 border-b border-gray-200 mb-6 flex-wrap">
       {navItems.map((item) => {
         const isActive = location.pathname === item.path;
         return isActive ? (
@@ -72,9 +77,11 @@ function AppRoutes() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/assessments" element={<Questionnaire />} />
         <Route path="/journal" element={<Journal />} />
+        <Route path="/emotion" element={<EmotionDetection />} />
         <Route path="/voice" element={<VoiceAnalysis />} />
         <Route path="/goals" element={<Goals />} />
         <Route path="/chatbot" element={<Chatbot />} />
+        <Route path="/clinics" element={<Clinics />} />
       </Routes>
     </Layout>
   );

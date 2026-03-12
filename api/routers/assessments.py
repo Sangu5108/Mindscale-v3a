@@ -44,5 +44,8 @@ def submit_assessment(data: QuestionnaireResponses):
         results['individual_scores']
     )
     
+    from utils.scoring_service import calculate_and_save_mci
+    calculate_and_save_mci(data.user_id)
+    
     return results
 

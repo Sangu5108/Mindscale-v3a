@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from .routers import auth, dashboard, assessments, analysis
+from .routers import auth, dashboard, assessments, analysis, goals, chatbot
 
 app = FastAPI(title="MindScale API")
 
@@ -16,6 +16,8 @@ app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 app.include_router(dashboard.router, prefix="/api/dashboard", tags=["dashboard"])
 app.include_router(assessments.router, prefix="/api/assessments", tags=["assessments"])
 app.include_router(analysis.router, prefix="/api/analysis", tags=["analysis"])
+app.include_router(goals.router, prefix="/api/goals", tags=["goals"])
+app.include_router(chatbot.router, prefix="/chatbot", tags=["chatbot"])
 
 @app.get("/health")
 def health_check():

@@ -32,10 +32,10 @@ def get_dashboard_metrics(user_id: int):
             "grade": grade_from_score(mci_score),
             "history": history,
             "sub_scores": {
-                "depression": latest_mci['phq9_score'],
-                "anxiety": latest_mci['gad7_score'],
-                "stress": latest_mci['pss_score'],
-                "burnout": latest_mci['mbi_score']
+                "psychological": latest_mci['psychological_index'],
+                "nlp": latest_mci['nlp_emotional_score'],
+                "voice": latest_mci['voice_emotion_score'],
+                "goals": latest_mci['goal_progress_score']
             }
         })
         
